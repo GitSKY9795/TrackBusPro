@@ -1,0 +1,48 @@
+Key requirements for the enhancements:
+
+Separate Login System at the Start:
+
+Implement a single login page at the application's entry point with separate options or forms for "User Login" and "Admin Login."
+Use role-based authentication (e.g., via JWT, sessions, or a backend like Node.js/Express, Django, or similar).
+After successful login:
+
+Redirect users to a dedicated User Portal.
+Redirect admins to a dedicated Admin Portal.
+
+
+Ensure the portals are completely separate in terms of UI, routes, and access controls (e.g., users cannot access admin routes and vice versa).
+Handle basic validation: email/username, password, and error messages for invalid credentials.
+Assume a database (e.g., MongoDB, SQL) for storing user and admin credentials, with admins having elevated privileges.
+
+
+User Portal Enhancements (From the User End):
+
+In the existing Travellers section, add a new tab called "Book Ticket."
+
+This tab should allow users to search for available buses (based on routes, dates, times—integrate with existing fleet data if available).
+Users can select a bus, choose seats (if applicable), and complete booking with payment simulation (e.g., dummy gateway).
+Upon successful booking, generate a QR code for the ticket (using a library like qrcode.js or similar in the frontend).
+Display the QR code on a confirmation page, with options to download or email it.
+
+
+For each booked ticket or bus selection, display relevant details about the bus driver's profile (e.g., name, photo, experience, ratings—fetch from database).
+Ensure all these features are accessible only after user login and integrated into the existing user dashboard without disrupting current layouts.
+
+
+Admin Portal Enhancements:
+
+Create a dedicated section or dashboard tab for "Manage Fleet."
+
+Admins can add new buses with details such as bus number, model, capacity, route assignments, maintenance status, and driver assignment.
+Include forms for CRUD operations: add, view, edit, delete buses.
+Integrate with the database to store and retrieve fleet data.
+
+
+Add a section for "Manage Issues."
+
+Display a list of issues reported by users (from the existing issue reporting feature).
+Admins can view details, assign status (e.g., pending, in-progress, resolved), add notes, and take actions like notifying users or escalating.
+Include filtering/sorting by date, user, severity.
+
+
+Ensure the admin portal has a different UI theme or layout (e.g., more administrative tools, sidebar navigation) compared to the user portal.
